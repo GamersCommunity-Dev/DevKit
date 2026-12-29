@@ -1,0 +1,101 @@
+:host {
+    display: inline-flex;
+    flex: none;
+}
+
+svg {
+    flex: none;
+    width: 1.1rem;
+    height: 1.1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.gc-share__trigger {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border: 1px solid rgb(255 255 255 / 14%);
+    border-radius: 0.5rem;
+    background: rgb(255 255 255 / 6%);
+    color: #f4f7ff;
+    cursor: pointer;
+}
+
+.gc-share__trigger:hover,
+.gc-share__trigger:focus-visible {
+    border-color: var(--game-accent, #2ee6a6);
+    background: rgb(255 255 255 / 12%);
+}
+
+.gc-share__panel {
+    position: fixed;
+    inset: auto;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0.75rem;
+    border: 1px solid #34405c;
+    border-radius: 0.85rem;
+    background: var(--gc-surface-1, #0e1524);
+    box-shadow: 0 10px 28px rgb(0 0 0 / 45%);
+    color: #f4f7ff;
+    font-size: 0.85rem;
+    text-align: left;
+}
+
+.gc-share__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.gc-share__panel gc-link-card + .gc-share__actions {
+    margin-top: 0.75rem;
+}
+
+.gc-share__action {
+    display: inline-flex;
+    flex: 1 1 9rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-height: 2.5rem;
+    padding: 0 0.75rem;
+    border: 1px solid #34405c;
+    border-radius: 0.5rem;
+    background: var(--gc-surface-2, #162033);
+    color: inherit;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.gc-share__action:hover:enabled,
+.gc-share__action:focus-visible {
+    border-color: var(--game-accent, #2ee6a6);
+}
+
+.gc-share__action:disabled {
+    opacity: 0.55;
+    cursor: default;
+}
+
+/* The buttons already show a success; only a failure needs a line of its own. */
+.gc-share__status:not(.is-error) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.gc-share__status.is-error {
+    margin: 0.6rem 0 0;
+    color: #ff8f9c;
+}

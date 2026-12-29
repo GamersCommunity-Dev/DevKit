@@ -402,11 +402,18 @@
     font-size: 0.78rem;
 }
 
+/* Keeps the button right above whatever the composer shows. */
+.gc-lfg-chat__jump-anchor {
+    position: relative;
+    flex: none;
+    height: 0;
+}
+
 .gc-lfg-chat__jump {
     appearance: none;
     position: absolute;
     left: 50%;
-    bottom: 4.15rem;
+    bottom: 0.5rem;
     transform: translateX(-50%);
     z-index: 2;
     display: inline-flex;

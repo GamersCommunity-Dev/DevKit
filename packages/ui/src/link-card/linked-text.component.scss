@@ -1,0 +1,14 @@
+:host {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.gc-linked-text {
+    margin: 0;
+}
+
+.gc-linked-text a {
+    color: inherit;
+    text-decoration: underline;
+}

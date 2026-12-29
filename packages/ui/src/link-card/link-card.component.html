@@ -1,0 +1,91 @@
+@if (card(); as data) {
+    @if (href(); as link) {
+        <a class="gc-link-card" [class.is-locked]="data.state === 'locked'" [href]="link" (click)="open($event)">
+            <ng-container [ngTemplateOutlet]="content" />
+        </a>
+    } @else {
+        <div class="gc-link-card" [class.is-missing]="data.state === 'missing'">
+            <ng-container [ngTemplateOutlet]="content" />
+        </div>
+    }
+
+    <ng-template #content>
+        <span class="gc-link-card__visual" aria-hidden="true">
+            @let visual = data.visual;
+            @switch (visual.kind) {
+                @case ("image") {
+                    @if (!visual.url || broken() === visual.url) {
+                        <span class="gc-link-card__initial">{{ data.title.charAt(0) }}</span>
+                    } @else {
+                        <img
+                            class="gc-link-card__image"
+                            alt=""
+                            [class.is-circle]="visual.shape === 'circle'"
+                            [class.is-plain]="visual.shape === 'plain'"
+                            [src]="visual.url"
+                            (error)="broken.set(visual.url)"
+                        />
+                    }
+                }
+                @case ("layers") {
+                    @for (layer of visual.layers; track $index) {
+                        @let art = layerArt(layer);
+                        <span
+                            class="gc-link-card__layer"
+                            [style.left.%]="layer.x * 100"
+                            [style.top.%]="layer.y * 100"
+                            [style.width.%]="layer.width * 100"
+                            [style.height.%]="layer.height * 100"
+                            [style.background-image]="art"
+                            [style.background-color]="layer.color"
+                            [style.mask-image]="layer.color ? art : null"
+                            [style.filter]="layer.brightness ? 'brightness(' + layer.brightness + ')' : null"
+                        ></span>
+                    }
+                }
+                @case ("date") {
+                    <span class="gc-link-card__date" [style.--gc-link-card-date]="day()?.color">
+                        <span class="gc-link-card__month">{{ day()?.month }}</span>
+                        <span class="gc-link-card__day">{{ day()?.number }}</span>
+                    </span>
+                }
+                @case ("icon") {
+                    <svg class="gc-link-card__icon" viewBox="0 0 24 24"><path [attr.d]="icons[visual.icon]" /></svg>
+                }
+            }
+        </span>
+        <span class="gc-link-card__body">
+            <span class="gc-link-card__kicker">
+                @if (data.game; as game) {
+                    @if (game.iconUrl) {
+                        <img class="gc-link-card__game" alt="" [src]="game.iconUrl" />
+                    }
+                    <span class="gc-link-card__cut">{{ data.type }} · {{ game.title }}</span>
+                } @else {
+                    <span class="gc-link-card__cut">{{ data.type }}</span>
+                }
+            </span>
+            <span class="gc-link-card__title" [style.color]="data.accent">
+                <span class="gc-link-card__cut">{{ data.title }}</span>
+                @if (data.suffix) {
+                    <span class="gc-link-card__suffix">{{ data.suffix }}</span>
+                }
+            </span>
+            <span class="gc-link-card__line gc-link-card__cut">{{ data.line }}</span>
+            <span class="gc-link-card__facts">
+                @for (fact of data.facts; track $index) {
+                    <span class="gc-link-card__fact">{{ fact }}</span>
+                }
+            </span>
+        </span>
+    </ng-template>
+} @else {
+    <div class="gc-link-card" aria-busy="true">
+        <gc-skeleton width="3rem" height="3rem" radius="0.6rem" />
+        <span class="gc-link-card__body gc-link-card__body--loading">
+            <gc-skeleton width="45%" height="0.65rem" />
+            <gc-skeleton width="75%" height="1rem" />
+            <gc-skeleton width="60%" height="0.75rem" />
+        </span>
+    </div>
+}

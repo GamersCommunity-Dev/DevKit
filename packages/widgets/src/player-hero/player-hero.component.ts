@@ -2,6 +2,7 @@ import { DatePipe } from "@angular/common";
 import { Component, computed, ElementRef, HostListener, inject, input, resource, signal } from "@angular/core";
 import { RouterLink } from "@angular/router";
 import { GAME_MEMBERSHIP_CONFIG, PlatformGame, PlatformGamesService } from "@gamerscommunity-dev/gc-sdk";
+import { ShareButtonComponent } from "@gamerscommunity-dev/gc-ui";
 import { firstValueFrom } from "rxjs";
 import { PlayerHeroLabels } from "./player-hero-labels.model";
 import { PlayerHeroPlayer } from "./player-hero-player.model";
@@ -25,13 +26,16 @@ export const DEFAULT_PLAYER_HERO_LABELS: PlayerHeroLabels = {
 @Component({
     standalone: true,
     selector: "gc-player-hero",
-    imports: [DatePipe, RouterLink],
+    imports: [DatePipe, RouterLink, ShareButtonComponent],
     templateUrl: "./player-hero.component.html",
     styleUrl: "./player-hero.component.scss",
 })
 export class PlayerHeroComponent {
     public readonly player = input.required<PlayerHeroPlayer>();
     public readonly labels = input<Partial<PlayerHeroLabels>>({});
+
+    /** Adds the button that shares the sheet, e.g. `/any-game/players/42`. */
+    public readonly sharePath = input<string | null>(null);
 
     protected readonly text = computed<PlayerHeroLabels>(() => ({ ...DEFAULT_PLAYER_HERO_LABELS, ...this.labels() }));
 

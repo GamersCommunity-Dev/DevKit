@@ -15,6 +15,8 @@ import {
     NbTooltipModule,
 } from "@nebular/theme";
 
+export { providePlaygroundLinkCards } from "./link-cards";
+
 /**
  * Nebular UI for game remotes running standalone (playground).
  * Do NOT call this from federated routes — the shell already owns NbThemeModule.forRoot().

@@ -1,0 +1,14 @@
+@if (shownParts().length > 0) {
+    <p class="gc-linked-text">
+        @for (part of shownParts(); track $index) {
+            @if (part.path; as path) {
+                <a [href]="href(path)" [textContent]="part.text" (click)="open($event, path)"></a>
+            } @else {
+                <span [textContent]="part.text"></span>
+            }
+        }
+    </p>
+}
+@if (cardPath(); as path) {
+    <gc-link-card [card]="card.value() ?? undefined" [path]="path" (opened)="opened.emit()" />
+}

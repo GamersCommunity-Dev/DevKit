@@ -1,0 +1,69 @@
+<button
+    #trigger
+    type="button"
+    class="gc-share__trigger"
+    [attr.popovertarget]="id"
+    [title]="labels.share"
+    [attr.aria-label]="labels.share"
+>
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path
+            d="M18 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 22a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM8.6 13.5l6.8 4M15.4 6.5l-6.8 4"
+        />
+    </svg>
+</button>
+
+<div
+    #panel
+    popover="auto"
+    class="gc-share__panel"
+    role="dialog"
+    [id]="id"
+    [attr.aria-label]="labels.share"
+    [style.left]="place()['left']"
+    [style.top]="place()['top']"
+    [style.bottom]="place()['bottom']"
+    [style.width]="place()['width']"
+    (beforetoggle)="onToggle($event)"
+>
+    @if (hasCard()) {
+        <gc-link-card [card]="card.value() ?? undefined" />
+    }
+    <div class="gc-share__actions">
+        <button type="button" class="gc-share__action" (click)="copyLink()">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path [attr.d]="result() === 'linkCopied' ? 'M5 13l4.5 4.5L19 7' : linkIcon" />
+            </svg>
+            {{ result() === "linkCopied" ? labels.linkCopied : labels.copyLink }}
+        </button>
+        @if (hasCard()) {
+            @let copied = result() === "imageCopied" || result() === "imageSaved";
+            <button
+                type="button"
+                class="gc-share__action"
+                [disabled]="!card.hasValue() || busy()"
+                (click)="copyImage(card.value()!)"
+            >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path [attr.d]="copied ? 'M5 13l4.5 4.5L19 7' : imageIcon" />
+                </svg>
+                @switch (result()) {
+                    @case ("imageCopied") {
+                        {{ labels.imageCopied }}
+                    }
+                    @case ("imageSaved") {
+                        {{ labels.imageSaved }}
+                    }
+                    @default {
+                        {{ labels.copyImage }}
+                    }
+                }
+            </button>
+        }
+    </div>
+    <p class="gc-share__status" role="status" [class.is-error]="result() === 'copyFailed'">
+        @if (result(); as done) {
+            {{ labels[done] }}
+        }
+    </p>
+</div>

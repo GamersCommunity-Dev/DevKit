@@ -2,7 +2,7 @@
 
 <section class="gc-player-sheet gc-enter">
     @if (player(); as player) {
-        <gc-player-hero [player]="player" [labels]="copy.hero" />
+        <gc-player-hero [player]="player" [labels]="copy.hero" [sharePath]="sharePath()" />
 
         @if (saveFailed()) {
             <p class="gc-player-sheet__error" role="alert">{{ copy.layoutSaveFailed }}</p>

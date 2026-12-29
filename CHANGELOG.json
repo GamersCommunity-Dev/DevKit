@@ -1,5 +1,32 @@
 [
     {
+        "version": "3.5.0",
+        "date": "2026-12-29",
+        "summary": "A link to a page of the site becomes a card in the chats, and a button shares any page.",
+        "changes": [
+            {
+                "package": "gc-ui",
+                "kind": "added",
+                "text": "gc-linked-text shows a chat message whose first link to the site is a card, and gc-link-composer previews that card above the input, with a cross to send the link alone. The shell finds the cards through LINK_CARD_SOURCE; a game describes its own pages with GameLinkCards, and richHtmlToLine turns a rich presentation into the line of a card. Without a source, links to the site are simply clickable."
+            },
+            {
+                "package": "gc-ui",
+                "kind": "added",
+                "text": "gc-share-button previews the card of a page, copies its link and copies the card as a PNG. Texts come from LINK_LABELS."
+            },
+            {
+                "package": "gc-widgets",
+                "kind": "added",
+                "text": "gc-lfg-chat shows the cards and their preview. gc-player-sheet has the share button; gc-player-hero takes a sharePath."
+            },
+            {
+                "package": "gc-playground",
+                "kind": "added",
+                "text": "providePlaygroundLinkCards shows the cards of a game that runs standalone."
+            }
+        ]
+    },
+    {
         "version": "3.4.0",
         "date": "2026-12-29",
         "summary": "A game follows the sign-in and the sign-out of the site without reloading the page.",

@@ -1,0 +1,61 @@
+<gcd-page lead="Montre un lien vers une page du site sous forme de carte, dans un tchat ou pour partager la page.">
+    <p>
+        Seuls les liens du site lui-même sont concernés. Le premier lien d'un message devient une carte, les suivants
+        restent des liens cliquables. Un lien écrit
+        <code>&lt;https://…&gt;</code>
+        n'a pas de carte : c'est ce qu'envoie la croix de l'aperçu.
+    </p>
+
+    <gcd-demo title="Cartes">
+        <div class="gcd-cards">
+            @for (card of cards; track $index) {
+                <gc-link-card [card]="card" />
+            }
+            <gc-link-card />
+        </div>
+    </gcd-demo>
+
+    <gcd-demo title="Dans un tchat" [html]="chatHtml">
+        <div class="gcd-chat">
+            @for (message of messages(); track $index) {
+                <gc-linked-text class="gcd-chat__message" [text]="message" />
+            }
+            <gc-link-composer #composer>
+                <input
+                    #field
+                    class="gcd-chat__field"
+                    aria-label="Message"
+                    placeholder="Colle un lien de cette documentation"
+                    (keydown.enter)="send(composer, field)"
+                />
+            </gc-link-composer>
+        </div>
+    </gcd-demo>
+
+    <gcd-demo title="Bouton Partager" [html]="shareHtml">
+        <gc-share-button path="/ui/modal" />
+    </gcd-demo>
+
+    <h2>Dans le shell</h2>
+
+    <p>
+        Le shell fournit la source des cartes et les textes, pour lui et pour les jeux. Sans source, les liens du site
+        restent de simples liens et le bouton Partager ne copie que le lien.
+    </p>
+
+    <gcd-code language="typescript" [code]="shellSnippet" />
+
+    <h2>Dans un jeu</h2>
+
+    <p>
+        Un jeu décrit ses propres pages dans un module exposé
+        <code>./LinkCards</code>
+        , que le shell charge quand un tchat en a besoin. Sans lui, ses liens donnent une carte au nom du jeu.
+    </p>
+
+    <gcd-code language="typescript" [code]="gameSnippet" />
+
+    <h2>API</h2>
+
+    <gcd-api heading="Entrées" [rows]="inputs" />
+</gcd-page>

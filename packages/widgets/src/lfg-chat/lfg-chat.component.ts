@@ -12,7 +12,13 @@ import {
 } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { RouterLink } from "@angular/router";
-import { ConductDialogComponent, ConductReason, SkeletonComponent } from "@gamerscommunity-dev/gc-ui";
+import {
+    ConductDialogComponent,
+    ConductReason,
+    LinkComposerComponent,
+    LinkedTextComponent,
+    SkeletonComponent,
+} from "@gamerscommunity-dev/gc-ui";
 import { NbChatModule, NbIconModule, NbPopoverModule, NbSelectModule, NbTooltipModule } from "@nebular/theme";
 import { LfgChatDecision } from "./lfg-chat-decision.model";
 import { LfgChatMessage } from "./lfg-chat-message.model";
@@ -64,6 +70,8 @@ export const DEFAULT_LFG_CHAT_LABELS: LfgChatLabels = {
         ConductDialogComponent,
         DatePipe,
         FormsModule,
+        LinkComposerComponent,
+        LinkedTextComponent,
         NgTemplateOutlet,
         RouterLink,
         NbChatModule,
@@ -226,15 +234,21 @@ export class LfgChatComponent {
         }
     }
 
-    protected onChatSend(event: { message: string; files: File[] }): void {
+    protected onChatSend(event: { message: string; files: File[] }, composer: LinkComposerComponent): void {
         const text = event.message.trim();
         if (!text || this.composerState() !== "ready") {
             return;
         }
         this.stickToBottom.set(true);
         this.pendingBelowCount.set(0);
-        this.send.emit(text);
+        this.send.emit(composer.take(text));
         this.scrollToBottom(true);
+    }
+
+    protected onComposerResize(): void {
+        if (this.stickToBottom()) {
+            this.scrollToBottom(false);
+        }
     }
 
     protected onViewportScroll(): void {

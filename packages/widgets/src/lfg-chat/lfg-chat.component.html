@@ -175,7 +175,7 @@
                                         }
                                     </p>
                                 }
-                                <p class="gc-lfg-chat__bubble-text">{{ message.body }}</p>
+                                <gc-linked-text class="gc-lfg-chat__bubble-text" [text]="message.body" />
                                 <footer class="gc-lfg-chat__bubble-foot">
                                     <time class="gc-lfg-chat__bubble-date">
                                         {{ message.creationDate | date: "short" }}
@@ -188,10 +188,12 @@
             </div>
 
             @if (pendingBelowCount() > 0) {
-                <button type="button" class="gc-lfg-chat__jump" (click)="jumpToLatest()">
-                    {{ copy.newMessages }}
-                    <span class="gc-lfg-chat__jump-count">{{ pendingBelowCount() }}</span>
-                </button>
+                <div class="gc-lfg-chat__jump-anchor">
+                    <button type="button" class="gc-lfg-chat__jump" (click)="jumpToLatest()">
+                        {{ copy.newMessages }}
+                        <span class="gc-lfg-chat__jump-count">{{ pendingBelowCount() }}</span>
+                    </button>
+                </div>
             }
 
             @if (showPosterPicker() && posterOptions().length > 1) {
@@ -224,14 +226,16 @@
                     </p>
                 }
                 @case ("ready") {
-                    <nb-chat class="gc-lfg-chat__composer" status="basic">
-                        <nb-chat-form
-                            [dropFiles]="false"
-                            [message]="draft()"
-                            [messagePlaceholder]="copy.composePlaceholder"
-                            (send)="onChatSend($event)"
-                        />
-                    </nb-chat>
+                    <gc-link-composer #composer [text]="draft()" (resized)="onComposerResize()">
+                        <nb-chat class="gc-lfg-chat__composer" status="basic">
+                            <nb-chat-form
+                                [dropFiles]="false"
+                                [message]="draft()"
+                                [messagePlaceholder]="copy.composePlaceholder"
+                                (send)="onChatSend($event, composer)"
+                            />
+                        </nb-chat>
+                    </gc-link-composer>
                 }
                 @case ("pickPoster") {
                     <p class="gc-lfg-chat__hint">{{ copy.pickPoster }}</p>
