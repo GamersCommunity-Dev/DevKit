@@ -1,0 +1,27 @@
+.gcd-cards,
+.gcd-chat {
+    display: grid;
+    gap: 0.75rem;
+    width: 100%;
+    max-width: 28rem;
+}
+
+.gcd-chat__message {
+    padding: 0.5rem 0.65rem;
+    border-radius: 0.85rem;
+    background: rgb(255 255 255 / 7%);
+    font-size: 0.88rem;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.gcd-chat__field {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid #34405c;
+    border-radius: 0.5rem;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+}

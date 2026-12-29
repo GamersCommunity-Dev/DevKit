@@ -11,7 +11,7 @@ import {
     signal,
     untracked,
 } from "@angular/core";
-import { GameMembershipStore } from "@gamerscommunity-dev/gc-sdk";
+import { GAME_MEMBERSHIP_CONFIG, GameMembershipStore } from "@gamerscommunity-dev/gc-sdk";
 import { SkeletonComponent } from "@gamerscommunity-dev/gc-ui";
 import { firstValueFrom } from "rxjs";
 import { WidgetCatalog } from "../catalog";
@@ -83,6 +83,7 @@ export class PlayerSheetComponent<TSheet extends PlayerSheetRecord, TPatch exten
     public readonly labels = input<Partial<PlayerSheetLabels>>({});
 
     protected readonly text = computed<PlayerSheetLabels>(() => ({ ...DEFAULT_PLAYER_SHEET_LABELS, ...this.labels() }));
+    protected readonly sharePath = computed(() => `${this.game.gameUrl}/players/${this.publicId()}`);
     protected readonly widgets = contentChild<PlayerSheetWidgetsDirective<TSheet, TPatch>>(PlayerSheetWidgetsDirective);
 
     /** The pages it holds depend on who reads it, so it waits for the account and is read again with it. */
@@ -150,6 +151,7 @@ export class PlayerSheetComponent<TSheet extends PlayerSheetRecord, TPatch exten
     });
 
     /** Apart from the sheet, so that reading it again does not rebuild an unchanged workspace. */
+    private readonly game = inject(GAME_MEMBERSHIP_CONFIG);
     private readonly layoutJson = computed(() => this.player()?.layoutJson ?? null);
     private readonly savedWorkspace = signal<WidgetWorkspace | null>(null);
 

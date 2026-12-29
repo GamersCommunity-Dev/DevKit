@@ -221,3 +221,67 @@ test("The conduct dialog wants a rule, and an explanation before a removal", asy
     await dialog.waitFor({ state: "detached" });
     assert.deepEqual(page.errors, []);
 });
+
+test("A link to the site becomes a card, unless its author removes it", async (t) => {
+    const page = await open(t, "ui/link-card");
+    const messages = page.locator(".gcd-chat__message");
+    const field = page.getByRole("textbox", { name: "Message" });
+
+    assert.equal(await messages.nth(0).locator("p").textContent(), "Voilà ma fiche, dites-moi !");
+    assert.equal(await messages.nth(0).locator("a").getAttribute("href"), "/ui/modal");
+    assert.equal(await messages.nth(1).locator("p").count(), 0);
+    // A look-alike host stays text.
+    assert.equal(await messages.nth(2).locator("a").count(), 0);
+
+    await field.fill(`regarde ${origin}/ui/modal`);
+    const preview = page.locator("gc-link-composer gc-link-card");
+    await preview.getByText("Nyxara").waitFor();
+    await field.press("Enter");
+    await messages.nth(3).locator("gc-link-card").getByText("Nyxara").waitFor();
+    assert.equal(await preview.count(), 0);
+
+    await field.fill(`regarde ${origin}/ui/modal et ${origin}/ui/skeleton`);
+    await page.getByRole("button", { name: "Send the link without its card" }).click();
+    await preview.waitFor({ state: "detached" });
+    await field.press("Enter");
+    assert.equal(
+        await messages.nth(4).locator("p").textContent(),
+        `regarde ${origin}/ui/modal et ${origin}/ui/skeleton`,
+    );
+    assert.equal(await messages.nth(4).locator("a").count(), 2);
+    assert.equal(await messages.nth(4).locator("gc-link-card").count(), 0);
+
+    await messages.nth(3).locator("gc-link-card a").click();
+    await page.waitForURL(`${origin}/ui/modal`);
+    assert.deepEqual(page.errors, []);
+});
+
+test("The share button copies the link and the image of the card, and nothing else", async (t) => {
+    const page = await open(t, "ui/link-card");
+    await page.context().grantPermissions(["clipboard-read", "clipboard-write"], { origin });
+    await page.getByRole("button", { name: "Share", exact: true }).click();
+    const panel = page.getByRole("dialog", { name: "Share" });
+    await panel.getByText("Nyxara").waitFor();
+    assert.equal(await panel.getByRole("button").count(), 2);
+
+    await panel.getByRole("button", { name: "Copy the link" }).click();
+    await panel.getByRole("button", { name: "Link copied" }).waitFor();
+    assert.equal(await page.evaluate(() => navigator.clipboard.readText()), `${origin}/ui/modal`);
+
+    await panel.getByRole("button", { name: "Copy the image" }).click();
+    await panel.getByRole("button", { name: "Image copied" }).waitFor();
+    const image = await page.evaluate(async () => {
+        const [item] = await navigator.clipboard.read();
+        const bitmap = await createImageBitmap(await item.getType("image/png"));
+        const canvas = new OffscreenCanvas(bitmap.width, bitmap.height);
+        const context = canvas.getContext("2d");
+        context.drawImage(bitmap, 0, 0);
+        // Middle of the picture of the card, which only shows once its image was read.
+        return { width: bitmap.width, height: bitmap.height, picture: [...context.getImageData(50, 162, 1, 1).data] };
+    });
+    assert.deepEqual(image, { width: 1248, height: 324, picture: [122, 63, 242, 255] });
+
+    await page.keyboard.press("Escape");
+    await panel.waitFor({ state: "hidden" });
+    assert.deepEqual(page.errors, []);
+});

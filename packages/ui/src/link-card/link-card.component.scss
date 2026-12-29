@@ -1,0 +1,211 @@
+:host {
+    display: block;
+    width: 26rem;
+    max-width: 100%;
+}
+
+.gc-link-card {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    box-sizing: border-box;
+    width: 100%;
+    height: 6.75rem;
+    padding: 0.7rem 0.85rem;
+    overflow: hidden;
+    border: 1px solid #34405c;
+    border-radius: 0.75rem;
+    background: var(--gc-surface-2, #162033);
+    color: #f4f7ff;
+    font-size: 0.8rem;
+    line-height: 1.3;
+    text-align: left;
+    text-decoration: none;
+}
+
+a.gc-link-card {
+    cursor: pointer;
+    transition: border-color 0.15s ease;
+}
+
+a.gc-link-card:hover,
+a.gc-link-card:focus-visible {
+    border-color: var(--game-accent, #2ee6a6);
+    color: #f4f7ff;
+    text-decoration: none;
+}
+
+a.gc-link-card:hover .gc-link-card__title > .gc-link-card__cut {
+    text-decoration: underline;
+}
+
+.gc-link-card.is-missing {
+    border-style: dashed;
+    background: transparent;
+    color: rgb(190 200 230 / 80%);
+}
+
+.gc-link-card__visual {
+    position: relative;
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+}
+
+.gc-link-card__image,
+.gc-link-card__initial {
+    width: 100%;
+    height: 100%;
+    border-radius: 0.6rem;
+    object-fit: cover;
+}
+
+.gc-link-card__image.is-circle {
+    border-radius: 50%;
+}
+
+.gc-link-card__image.is-plain {
+    border-radius: 0;
+    object-fit: contain;
+}
+
+.gc-link-card__initial {
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #2a3654;
+    font-size: 1.25rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.gc-link-card__layer {
+    position: absolute;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    background-blend-mode: multiply;
+    mask-repeat: no-repeat;
+    mask-size: 100% 100%;
+}
+
+.gc-link-card__date {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 0.6rem;
+    background: #0e1524;
+    text-align: center;
+}
+
+.gc-link-card__month {
+    padding: 0.1rem 0;
+    background: var(--gc-link-card-date, #3366ff);
+    color: #fff;
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.gc-link-card__day {
+    margin: auto 0;
+    font-size: 1.3rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.gc-link-card__icon {
+    width: 2rem;
+    height: 2rem;
+    fill: none;
+    stroke: rgb(190 200 230 / 80%);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.gc-link-card__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.15rem;
+    min-width: 0;
+}
+
+.gc-link-card__body--loading {
+    gap: 0.5rem;
+}
+
+.gc-link-card__cut {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.gc-link-card__kicker {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: rgb(190 200 230 / 80%);
+    font-size: 0.7rem;
+}
+
+.gc-link-card__game {
+    width: 0.875rem;
+    height: 0.875rem;
+    border-radius: 0.2rem;
+}
+
+.gc-link-card__title {
+    display: flex;
+    align-items: baseline;
+    gap: 0.3rem;
+    font-family: var(--gc-font-display, inherit);
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.gc-link-card__suffix {
+    flex: none;
+    color: rgb(190 200 230 / 65%);
+    font-family: var(--gc-font-body, inherit);
+    font-size: 0.75rem;
+    font-weight: 400;
+}
+
+.gc-link-card__line:empty,
+.gc-link-card__facts:empty {
+    display: none;
+}
+
+.gc-link-card__line {
+    color: rgb(214 222 245 / 90%);
+}
+
+/* Only whole pills: the ones that do not fit wrap below and are hidden. */
+.gc-link-card__facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.35rem;
+    height: 1.35rem;
+    margin-top: 0.15rem;
+    overflow: hidden;
+}
+
+.gc-link-card__fact {
+    box-sizing: border-box;
+    max-width: 100%;
+    height: 1.35rem;
+    padding: 0 0.5rem;
+    overflow: hidden;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 9%);
+    font-size: 0.7rem;
+    line-height: 1.35rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}

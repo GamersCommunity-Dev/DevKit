@@ -77,4 +77,8 @@
             </p>
         </div>
     </div>
+
+    @if (sharePath(); as path) {
+        <gc-share-button [path]="path" />
+    }
 </header>

@@ -1,0 +1,44 @@
+:host {
+    display: block;
+    flex: 0 0 auto;
+}
+
+.gc-link-composer__preview {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.35rem;
+    padding: 0.5rem 0.75rem;
+}
+
+.gc-link-composer__preview gc-link-card {
+    flex: 0 1 26rem;
+    min-width: 0;
+}
+
+.gc-link-composer__remove {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0.4rem;
+    background: rgb(255 255 255 / 9%);
+    color: #f4f7ff;
+    cursor: pointer;
+}
+
+.gc-link-composer__remove:hover,
+.gc-link-composer__remove:focus-visible {
+    background: rgb(255 255 255 / 18%);
+}
+
+.gc-link-composer__remove svg {
+    width: 1rem;
+    height: 1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+}

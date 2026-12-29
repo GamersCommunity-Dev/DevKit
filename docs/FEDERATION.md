@@ -40,3 +40,18 @@ Shell (host)  --loadRemoteModule-->  game remoteEntry.json
 ```
 
 The remote can run **alone** (playground) for the game team; the shell only references it at integration time.
+
+## Link cards (`./LinkCards`, optional)
+
+A link to a page of the site becomes a card in every chat, and `gc-share-button` previews that card. The shell knows its own pages; a game describes its pages in a second exposed module:
+
+```js
+exposes: {
+    "./Routes": "./src/app/any-game.routes.ts",
+    "./LinkCards": "./src/app/link-cards.ts",
+}
+```
+
+The module exports `linkCards: GameLinkCards` (`@gamerscommunity-dev/gc-ui`): `match(path)` recognizes a page from its path inside the game, and `load()` reads its card. The shell runs it **without opening the game**, so `providers` must hold every service it uses and `GC_ENVIRONMENT` (gc-sdk is not shared, its tokens are not those of the shell). A 404 or a 403 may simply be thrown: the shell shows a neutral card. Without this module, the links of the game get a card with its name and logo.
+
+Standalone, `providePlaygroundLinkCards(...)` gives the same cards.
