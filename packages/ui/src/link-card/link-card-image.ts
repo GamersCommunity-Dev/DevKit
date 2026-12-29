@@ -2,6 +2,7 @@ import { formatDate } from "@angular/common";
 import { LinkCard } from "./link-card.model";
 import { LINK_CARD_ICONS } from "./link-card-icons";
 import { LinkCardLayer } from "./link-card-layer.model";
+import { LinkCardText } from "./link-card-text.model";
 
 const WIDTH = 416;
 const HEIGHT = 108;
@@ -12,6 +13,7 @@ const VISUAL = 48;
 const TEXT_X = PADDING + VISUAL + 12;
 const TEXT_WIDTH = WIDTH - TEXT_X - PADDING;
 const TEXT = "#f4f7ff";
+const LINE = "rgba(214, 222, 245, 0.9)";
 const MUTED = "rgba(190, 200, 230, 0.8)";
 
 type Box = [x: number, y: number, width: number, height: number];
@@ -20,8 +22,11 @@ type Box = [x: number, y: number, width: number, height: number];
 export async function drawLinkCard(card: LinkCard, locale: string): Promise<Blob> {
     const display = cssFont("--gc-font-display");
     const body = cssFont("--gc-font-body");
-    const [gameIcon] = await Promise.all([
+    const line = typeof card.line === "string" ? [{ text: card.line }] : (card.line ?? []);
+    const facts = (card.facts ?? []).map((fact) => (typeof fact === "string" ? { text: fact, iconUrl: null } : fact));
+    const [gameIcon, factIcons] = await Promise.all([
         card.game ? loadImage(card.game.iconUrl) : null,
+        Promise.all(facts.map((fact) => (fact.iconUrl ? loadImage(fact.iconUrl) : null))),
         document.fonts.load(`700 15px ${display}`).catch(() => null),
     ]);
 
@@ -39,8 +44,7 @@ export async function drawLinkCard(card: LinkCard, locale: string): Promise<Blob
 
     await drawVisual(context, card, [PADDING, (HEIGHT - VISUAL) / 2, VISUAL, VISUAL], body, locale);
 
-    const facts = card.facts ?? [];
-    const rows = 17 + 21 + (card.line ? 19 : 0) + (facts.length > 0 ? 25 : 0);
+    const rows = 17 + 21 + (line.length > 0 ? 19 : 0) + (facts.length > 0 ? 25 : 0);
     let y = (HEIGHT - rows) / 2;
 
     let x = TEXT_X;
@@ -73,18 +77,18 @@ export async function drawLinkCard(card: LinkCard, locale: string): Promise<Blob
     }
     y += 21;
 
-    if (card.line) {
-        context.font = `400 13px ${body}`;
-        context.fillStyle = "rgba(214, 222, 245, 0.9)";
-        context.fillText(cut(context, card.line, TEXT_WIDTH), TEXT_X, y + 9.5);
+    if (line.length > 0) {
+        drawLine(context, line, body, TEXT_X, y + 9.5);
         y += 19;
     }
 
     context.font = `400 11.5px ${body}`;
     x = TEXT_X;
-    for (const fact of facts) {
-        const text = cut(context, fact, TEXT_WIDTH - 16);
-        const width = context.measureText(text).width + 16;
+    for (const [index, fact] of facts.entries()) {
+        const icon = factIcons[index];
+        const start = icon ? 26 : 8;
+        const text = cut(context, fact.text, TEXT_WIDTH - start - 8);
+        const width = context.measureText(text).width + start + 8;
         if (x + width > TEXT_X + TEXT_WIDTH) {
             break;
         }
@@ -93,13 +97,38 @@ export async function drawLinkCard(card: LinkCard, locale: string): Promise<Blob
         context.fillStyle = "rgba(255, 255, 255, 0.09)";
         context.fill();
         context.fillStyle = TEXT;
-        context.fillText(text, x + 8, y + 14);
+        if (icon) {
+            context.drawImage(icon, x + 8, y + 6.5, 14, 14);
+        }
+        context.fillText(text, x + start, y + 14);
         x += width + 5.6;
     }
 
     return new Promise((resolve, reject) =>
         canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error("The card could not be drawn"))), "image/png"),
     );
+}
+
+/** One line of parts, each in its own style, cut where the card ends. */
+function drawLine(context: CanvasRenderingContext2D, parts: LinkCardText[], font: string, x: number, y: number): void {
+    const end = x + TEXT_WIDTH;
+    for (const part of parts) {
+        context.font = `${part.italic ? "italic " : ""}${part.bold ? 700 : 400} 13px ${font}`;
+        context.fillStyle = part.color ?? LINE;
+        const text = cut(context, part.text, end - x);
+        const width = context.measureText(text).width;
+        context.fillText(text, x, y);
+        if (part.underline) {
+            context.fillRect(x, y + 6, width, 1);
+        }
+        if (part.strike) {
+            context.fillRect(x, y, width, 1);
+        }
+        x += width;
+        if (text !== part.text) {
+            return;
+        }
+    }
 }
 
 async function drawVisual(

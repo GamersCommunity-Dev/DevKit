@@ -200,6 +200,7 @@ export const docsSections: DocsSection[] = [
                     "RichContentComponent",
                     "isRichHtmlBlank",
                     "richHtmlToLine",
+                    "richHtmlToParts",
                     "stripRichHtmlPlainText",
                 ],
                 load: () => import("./pages/ui/rich-text-page.component").then((m) => m.RichTextPageComponent),

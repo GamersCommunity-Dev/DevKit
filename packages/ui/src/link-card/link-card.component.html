@@ -71,10 +71,31 @@
                     <span class="gc-link-card__suffix">{{ data.suffix }}</span>
                 }
             </span>
-            <span class="gc-link-card__line gc-link-card__cut">{{ data.line }}</span>
+            <span class="gc-link-card__line gc-link-card__cut">
+                @for (part of line(); track $index) {
+                    <span
+                        [class.is-bold]="part.bold"
+                        [class.is-italic]="part.italic"
+                        [class.is-underline]="part.underline"
+                        [class.is-strike]="part.strike"
+                        [style.color]="part.color"
+                        [textContent]="part.text"
+                    ></span>
+                }
+            </span>
             <span class="gc-link-card__facts">
-                @for (fact of data.facts; track $index) {
-                    <span class="gc-link-card__fact">{{ fact }}</span>
+                @for (fact of facts(); track $index) {
+                    <span class="gc-link-card__fact">
+                        @if (fact.iconUrl) {
+                            <img
+                                class="gc-link-card__fact-icon"
+                                [src]="fact.iconUrl"
+                                [alt]="fact.label"
+                                [title]="fact.label"
+                            />
+                        }
+                        {{ fact.text }}
+                    </span>
                 }
             </span>
         </span>

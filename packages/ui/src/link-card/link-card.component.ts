@@ -3,7 +3,9 @@ import { ChangeDetectionStrategy, Component, computed, inject, input, LOCALE_ID,
 import { Router } from "@angular/router";
 import { SkeletonComponent } from "../skeleton/skeleton.component";
 import { LINK_CARD_ICONS } from "./link-card-icons";
+import { LinkCardFact } from "./link-card-fact.model";
 import { LinkCardLayer } from "./link-card-layer.model";
+import { LinkCardText } from "./link-card-text.model";
 import { LinkCard } from "./link-card.model";
 
 /**
@@ -47,6 +49,15 @@ export class LinkCardComponent {
               }
             : null;
     });
+
+    protected readonly line = computed((): LinkCardText[] => {
+        const line = this.card()?.line ?? [];
+        return typeof line === "string" ? [{ text: line }] : line;
+    });
+
+    protected readonly facts = computed((): (Pick<LinkCardFact, "text"> & Partial<LinkCardFact>)[] =>
+        (this.card()?.facts ?? []).map((fact) => (typeof fact === "string" ? { text: fact } : fact)),
+    );
 
     /** Picture that could not be read; the initial of the title stands in for it. */
     protected readonly broken = signal<string | null>(null);

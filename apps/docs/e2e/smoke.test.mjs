@@ -229,6 +229,10 @@ test("A link to the site becomes a card, unless its author removes it", async (t
 
     assert.equal(await messages.nth(0).locator("p").textContent(), "Voilà ma fiche, dites-moi !");
     assert.equal(await messages.nth(0).locator("a").getAttribute("href"), "/ui/modal");
+    // The style of a presentation stays on the card.
+    assert.equal(await messages.nth(0).locator(".gc-link-card__line").textContent(), "Joue le soir, sans pression");
+    const strong = messages.nth(0).getByText("le soir", { exact: true });
+    assert.equal(await strong.evaluate((part) => getComputedStyle(part).fontWeight), "700");
     assert.equal(await messages.nth(1).locator("p").count(), 0);
     // A look-alike host stays text.
     assert.equal(await messages.nth(2).locator("a").count(), 0);
