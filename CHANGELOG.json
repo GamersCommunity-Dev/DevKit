@@ -1,5 +1,27 @@
 [
     {
+        "version": "3.4.0",
+        "date": "2026-12-29",
+        "summary": "A game follows the sign-in and the sign-out of the site without reloading the page.",
+        "changes": [
+            {
+                "package": "gc-ui",
+                "kind": "added",
+                "text": "HOST_ACCOUNT: the shell provides the public id of the signed-in account as a signal. A game running alone has none."
+            },
+            {
+                "package": "gc-sdk",
+                "kind": "fixed",
+                "text": "GameMembershipStore reads the session, the player and the roles again when the account of the host changes. A known visitor no longer triggers a session call, whose refusal sent them to the login page. gc-ui becomes a peer dependency."
+            },
+            {
+                "package": "gc-widgets",
+                "kind": "fixed",
+                "text": "gc-player-sheet is read again when the account changes, so its owner gets every page and the edit buttons."
+            }
+        ]
+    },
+    {
         "version": "3.3.0",
         "date": "2026-12-24",
         "summary": "Reports and removals name the broken rule, and nothing is loaded from another site before the visitor asks for it.",
