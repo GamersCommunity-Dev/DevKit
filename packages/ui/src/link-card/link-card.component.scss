@@ -186,6 +186,26 @@ a.gc-link-card:hover .gc-link-card__title > .gc-link-card__cut {
     color: rgb(214 222 245 / 90%);
 }
 
+.is-bold {
+    font-weight: 700;
+}
+
+.is-italic {
+    font-style: italic;
+}
+
+.is-underline {
+    text-decoration: underline;
+}
+
+.is-strike {
+    text-decoration: line-through;
+}
+
+.is-underline.is-strike {
+    text-decoration: underline line-through;
+}
+
 /* Only whole pills: the ones that do not fit wrap below and are hidden. */
 .gc-link-card__facts {
     display: flex;
@@ -208,4 +228,11 @@ a.gc-link-card:hover .gc-link-card__title > .gc-link-card__cut {
     line-height: 1.35rem;
     text-overflow: ellipsis;
     white-space: nowrap;
+}
+
+.gc-link-card__fact-icon {
+    width: 0.875rem;
+    height: 0.875rem;
+    margin-right: 0.15rem;
+    vertical-align: -0.15rem;
 }

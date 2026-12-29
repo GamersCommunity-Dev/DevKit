@@ -1,5 +1,22 @@
 [
     {
+        "version": "3.6.0",
+        "date": "2026-12-29",
+        "summary": "Link cards keep the style of a presentation and show small pictures next to their facts.",
+        "changes": [
+            {
+                "package": "gc-ui",
+                "kind": "added",
+                "text": "The line of a LinkCard can be made of styled parts, and richHtmlToParts makes them from a rich presentation: bold, italic, underline, strike and colors, on the card and in the copied image."
+            },
+            {
+                "package": "gc-ui",
+                "kind": "added",
+                "text": "A fact of a LinkCard can carry a picture with its meaning, such as the players signed up for a role."
+            }
+        ]
+    },
+    {
         "version": "3.5.0",
         "date": "2026-12-29",
         "summary": "A link to a page of the site becomes a card in the chats, and a button shares any page.",

@@ -7,6 +7,7 @@ import {
     LinkComposerComponent,
     LinkedTextComponent,
     ShareButtonComponent,
+    richHtmlToParts,
 } from "@gamerscommunity-dev/gc-ui";
 import { ApiTableComponent } from "../../shared/api-table.component";
 import { ApiRow } from "../../shared/api-row.model";
@@ -26,7 +27,9 @@ const CARDS: Record<string, LinkCard> = {
         suffix: "#4412",
         accent: "#c69bff",
         visual: { kind: "image", url: PICTURE, shape: "circle" },
-        line: "Guilde Les Veilleurs",
+        line: richHtmlToParts(
+            '<p>Joue <strong>le soir</strong>, <span style="color: #ffaa00">sans pression</span></p>',
+        ),
         facts: ["12 parties", "Classement 1840"],
     },
     "/ui/breadcrumb": {
@@ -34,7 +37,7 @@ const CARDS: Record<string, LinkCard> = {
         title: "Tournoi du samedi",
         visual: { kind: "date", date: new Date(2027, 0, 9, 21) },
         line: "samedi 9 janvier, 21:00",
-        facts: ["8 / 16"],
+        facts: [{ text: "8 / 16", iconUrl: PICTURE, label: "Joueurs inscrits" }, "Ouvert à tous"],
     },
     "/ui/skeleton": {
         type: "Événement",

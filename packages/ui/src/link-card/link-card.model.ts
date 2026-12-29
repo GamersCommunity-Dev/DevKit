@@ -1,4 +1,6 @@
+import { LinkCardFact } from "./link-card-fact.model";
 import { LinkCardGame } from "./link-card-game.model";
+import { LinkCardText } from "./link-card-text.model";
 import { LinkCardVisual } from "./link-card-visual.model";
 
 /** What a chat shows in place of a link to a page of the site. */
@@ -13,9 +15,10 @@ export interface LinkCard {
     /** Color of the title. */
     accent?: string;
     visual: LinkCardVisual;
-    line?: string;
+    /** Plain, or in parts that keep their style: see `richHtmlToParts`. */
+    line?: string | LinkCardText[];
     /** Short facts, the most telling first: those that do not fit are cut. */
-    facts?: string[];
+    facts?: (string | LinkCardFact)[];
     /** `locked`: the reader may not see the page. `missing`: it is gone, so the card opens nothing. */
     state?: "open" | "locked" | "missing";
 }
