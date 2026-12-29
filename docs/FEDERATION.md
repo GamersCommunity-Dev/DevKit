@@ -54,4 +54,6 @@ exposes: {
 
 The module exports `linkCards: GameLinkCards` (`@gamerscommunity-dev/gc-ui`): `match(path)` recognizes a page from its path inside the game, and `load()` reads its card. The shell runs it **without opening the game**, so `providers` must hold every service it uses and `GC_ENVIRONMENT` (gc-sdk is not shared, its tokens are not those of the shell). A 404 or a 403 may simply be thrown: the shell shows a neutral card. Without this module, the links of the game get a card with its name and logo.
 
+The server of the game describes the content of the cards, so that Discord shows the same ones (Core `docs/GAME_LINK_CARDS.md`). `load()` asks for it with `LinkCards/actions/Get` and `PageCard.fromDto(dto).toLinkCard(locale)` turns the answer into a card.
+
 Standalone, `providePlaygroundLinkCards(...)` gives the same cards.

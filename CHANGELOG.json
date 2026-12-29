@@ -1,5 +1,17 @@
 [
     {
+        "version": "3.7.0",
+        "date": "2026-12-29",
+        "summary": "The cards of the site are the ones the servers describe, the same as on Discord.",
+        "changes": [
+            {
+                "package": "gc-ui",
+                "kind": "added",
+                "text": "PageCard turns the card a microservice describes (LinkCards.Get, Core 10.20.0) into a LinkCard: dates in the reader's own time, counts with their icons and the style of the line."
+            }
+        ]
+    },
+    {
         "version": "3.6.0",
         "date": "2026-12-29",
         "summary": "Link cards keep the style of a presentation and show small pictures next to their facts.",
