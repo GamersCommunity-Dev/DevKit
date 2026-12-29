@@ -25,6 +25,7 @@ import { bindWorkspacePageQuery } from "../workspace-page-query";
 import { PlayerSheetApi } from "./player-sheet-api";
 import { PlayerSheetLabels } from "./player-sheet-labels.model";
 import { PlayerSheetRecord } from "./player-sheet-record.model";
+import { PlayerSheetSource } from "./player-sheet-source.model";
 import { PlayerSheetWidgetsContext } from "./player-sheet-widgets-context";
 import { PlayerSheetWidgetsDirective } from "./player-sheet-widgets.directive";
 
@@ -84,22 +85,30 @@ export class PlayerSheetComponent<TSheet extends PlayerSheetRecord, TPatch exten
     protected readonly text = computed<PlayerSheetLabels>(() => ({ ...DEFAULT_PLAYER_SHEET_LABELS, ...this.labels() }));
     protected readonly widgets = contentChild<PlayerSheetWidgetsDirective<TSheet, TPatch>>(PlayerSheetWidgetsDirective);
 
+    /** The pages it holds depend on who reads it, so it waits for the account and is read again with it. */
     protected readonly sheet = resource({
-        params: () => this.publicId(),
-        loader: ({ params }) => firstValueFrom(this.api().getByPublicId(params)),
+        params: () => {
+            const account = this.membership.account();
+            return account === undefined ? undefined : { publicId: this.publicId(), account };
+        },
+        loader: ({ params }) => firstValueFrom(this.api().getByPublicId(params.publicId)),
     });
 
     /**
      * Reading the value of a failed resource throws, which would leave the page on its skeleton.
      * A sheet already on screen stays there when reading it again fails.
      */
-    protected readonly player = linkedSignal<{ publicId: string; sheet?: TSheet }, TSheet | undefined>({
+    protected readonly player = linkedSignal<PlayerSheetSource<TSheet>, TSheet | undefined>({
         source: () => ({
             publicId: this.publicId(),
+            account: this.membership.account(),
             sheet: this.sheet.hasValue() ? this.sheet.value() : undefined,
         }),
         computation: (source, previous) =>
-            source.sheet ?? (previous?.source.publicId === source.publicId ? previous.value : undefined),
+            source.sheet ??
+            (previous?.source.publicId === source.publicId && previous.source.account === source.account
+                ? previous.value
+                : undefined),
     });
 
     protected readonly isOwner = computed(() => {
@@ -149,6 +158,7 @@ export class PlayerSheetComponent<TSheet extends PlayerSheetRecord, TPatch exten
     public constructor() {
         effect(() => {
             this.publicId();
+            this.membership.account();
             untracked(() => {
                 this.savedWorkspace.set(null);
                 this.editing.set(false);

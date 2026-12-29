@@ -11,6 +11,7 @@ export type { ConductRule } from "./conduct-dialog/conduct-rule.model";
 export { DecisionPromptComponent } from "./decision-prompt/decision-prompt.component";
 export { EntityRowComponent } from "./entity-row/entity-row.component";
 export type { EntityRowFact } from "./entity-row/entity-row-fact.model";
+export { HOST_ACCOUNT } from "./host-account/host-account.token";
 export { ModalComponent } from "./modal/modal.component";
 export { SkeletonComponent } from "./skeleton/skeleton.component";
 export { SkeletonTextComponent } from "./skeleton-text/skeleton-text.component";

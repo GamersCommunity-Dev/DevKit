@@ -106,6 +106,11 @@ harmless. `PlayersService` must expose `resolve(platformUserPublicId)` and
 Native Federation `skip` list (same reason as `gc-widgets`: raw TypeScript + Angular DI must not go
 through the federation package bundler).
 
+**Session:** `GameMembershipStore` follows `HOST_ACCOUNT`, the signal of the signed-in account that the Platform shell
+provides. A page whose content depends on who reads it waits for `membership.loading()` or `membership.account()`,
+and never copies the session at start-up. The token lives in `gc-ui` because it is the only package of the kit that
+the federation shares: a token of `gc-sdk` would be a different object in the shell and in each game.
+
 ## Media + entity wall (`@gamerscommunity-dev/gc-widgets`)
 
 - `gc-player-media-admin` / `gc-player-media-manager` — pass i18n via `[labels]`; provide `PlayerMediaStores` on the player sheet.

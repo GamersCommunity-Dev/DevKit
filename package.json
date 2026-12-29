@@ -4,6 +4,7 @@
     "version": "1.0.5",
     "description": "Development tools and contracts for GamersCommunity game teams",
     "workspaces": [
+        "packages/ui",
         "packages/*",
         "apps/*"
     ],

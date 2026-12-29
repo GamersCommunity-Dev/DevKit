@@ -1,5 +1,6 @@
-import { computed, inject, Injectable, resource, signal } from "@angular/core";
+import { computed, inject, Injectable, linkedSignal, resource, signal } from "@angular/core";
 import { Router } from "@angular/router";
+import { HOST_ACCOUNT } from "@gamerscommunity-dev/gc-ui";
 import { firstValueFrom } from "rxjs";
 import { PlatformSessionService } from "../platform/platform-session.service";
 import { moderatesGame } from "../platform/moderates-game";
@@ -9,16 +10,24 @@ import { ResourceUtils } from "../utils/resource.utils";
 import { GAME_MEMBERSHIP_CONFIG, GAME_PLAYER_SHEET_API } from "./tokens";
 import { GameSheetResolveResult } from "./game-sheet-resolve-result";
 
+/** Stands for the account of a game running alone, which only the API knows. */
+const UNKNOWN_ACCOUNT = "unknown";
+
 const NO_SHEET: GameSheetResolveResult = { playerPublicId: null, hasSheet: false };
 
 /**
  * Single source of truth for "who is visiting and does he own a sheet in this game".
+ *
+ * Follows the account of the host: a sign-in, a sign-out or a change of account reads everything again.
  *
  * Browsing stays anonymous: nothing here writes to the back. The sheet only ever comes
  * into existence through {@link createSheet}, on an explicit user action.
  */
 @Injectable()
 export class GameMembershipStore {
+    /** Changes with the signed-in account, undefined while the host does not know it yet. */
+    public readonly account = computed(() => (this.hostAccount ? this.hostAccount() : UNKNOWN_ACCOUNT));
+
     public readonly session = computed(() => this.sessionResource.value());
     public readonly isAuthenticated = computed(() => this.session() !== null);
 
@@ -53,6 +62,7 @@ export class GameMembershipStore {
     public readonly createdPlayerPublicId = computed(() => this.$createdPlayerPublicId());
     public readonly dismissed = computed(() => this.$dismissed());
 
+    private readonly hostAccount = inject(HOST_ACCOUNT, { optional: true });
     private readonly config = inject(GAME_MEMBERSHIP_CONFIG);
     private readonly platformSession = inject(PlatformSessionService);
     private readonly players = inject(GAME_PLAYER_SHEET_API);
@@ -62,7 +72,9 @@ export class GameMembershipStore {
 
     /** A failed touch just means nobody is logged in, which is a supported way to browse. */
     private readonly sessionResource = resource({
-        loader: () => firstValueFrom(this.platformSession.touch()).catch(() => null),
+        params: () => this.account(),
+        loader: ({ params }) =>
+            params === null ? Promise.resolve(null) : firstValueFrom(this.platformSession.touch()).catch(() => null),
         defaultValue: null as PlatformSession | null,
     });
 
@@ -73,7 +85,11 @@ export class GameMembershipStore {
         defaultValue: NO_SHEET,
     });
     private readonly $creating = signal(false);
-    private readonly $createdPlayerPublicId = signal<string | null>(null);
+    /** Forgotten with the account it was created for. */
+    private readonly $createdPlayerPublicId = linkedSignal<string | null | undefined, string | null>({
+        source: () => this.account(),
+        computation: () => null,
+    });
     private readonly $dismissed = signal(this.readDismissed());
 
     /** Lets imperative callers read the signals above once they hold their final value. */
@@ -105,6 +121,9 @@ export class GameMembershipStore {
                     platformUserPublicId: session.publicId,
                 }),
             );
+            if (this.session()?.publicId !== session.publicId) {
+                return null;
+            }
             this.$createdPlayerPublicId.set(sheet.publicId);
             return sheet.publicId;
         } catch {
